@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseUUIDPipe,
+} from '@nestjs/common';
 import { WorkflowsService } from './workflows.service';
 import { CreateWorkflowDto } from './dto/create-workflow.dto';
 import { UpdateWorkflowDto } from './dto/update-workflow.dto';
@@ -18,17 +27,26 @@ export class WorkflowsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.workflowsService.findOne(+id);
+  findOne(@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.workflowsService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateWorkflowDto: UpdateWorkflowDto) {
-    return this.workflowsService.update(+id, updateWorkflowDto);
+  update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() updateWorkflowDto: UpdateWorkflowDto,
+  ) {
+    return this.workflowsService.update(id, updateWorkflowDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.workflowsService.remove(+id);
+  remove(@Param('id', new ParseUUIDPipe()) id: string) {
+    return this.workflowsService.remove(id);
+  }
+
+  @Get('catalog/activities')
+  listActivities() {
+    return this.workflowsService.listActivities();
   }
 }
+
